@@ -1,0 +1,110 @@
+name: Build e release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    name: macOS · ${{ matrix.arch }}
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x86_64]
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/build-app.sh --check
+        if: matrix.arch == 'arm64'
+      - name: Compila e crea il DMG
+        env:
+          OPENNOTARO_ARCH: ${{ matrix.arch }}
+        run: |
+          set -euo pipefail
+          bash scripts/build-app.sh
+          codesign --verify --strict dist/OpenNotaro.app
+          version="$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' Mac/Info.plist)"
+          stage="$(mktemp -d)"
+          mkdir -p release
+          ditto dist/OpenNotaro.app "$stage/OpenNotaro.app"
+          ln -s /Applications "$stage/Applications"
+          image="release/OpenNotaro-${version}-macos-${OPENNOTARO_ARCH}.dmg"
+          hdiutil create -quiet -volname OpenNotaro -srcfolder "$stage" -format UDZO "$image"
+          hdiutil verify "$image"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.arch }}
+          path: release/*.dmg
+          if-no-files-found: error
+
+  portable:
+    name: ${{ matrix.label }} · x64
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            label: Windows
+            target: win
+            extension: exe
+          - os: ubuntu-24.04
+            label: Linux
+            target: linux
+            extension: AppImage
+    defaults:
+      run:
+        working-directory: Portable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: Portable/package-lock.json
+      - uses: compnerd/gha-setup-swift@main
+        if: runner.os == 'Windows'
+        with:
+          swift-version: swift-6.2.3-release
+          swift-build: 6.2.3-RELEASE
+      - name: Compila e verifica il motore
+        run: |
+          swift --version
+          npm run engine
+          npm test
+      - name: Installa le dipendenze
+        run: npm ci --no-audit --no-fund
+      - name: Crea il pacchetto desktop
+        run: npx --no-install electron-builder --${{ matrix.target }} --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}-x64
+          path: Portable/dist/*.${{ matrix.extension }}
+          if-no-files-found: error
+
+  publish:
+    name: Pubblica su GitHub Releases
+    if: github.ref_type == 'tag'
+    needs: [mac, portable]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+      - name: Pubblica i pacchetti
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$(find release -type f | wc -l)" -eq 4
+          gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "OpenNotaro ${GITHUB_REF_NAME#v}" --generate-notes

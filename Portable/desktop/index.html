@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenNotaro</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="renderer.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icon.png" alt="">
+    <div><strong>OpenNotaro</strong><small>Yorivel Software</small></div>
+    <button id="new" type="button">Nuovo atto</button>
+    <span id="status" role="status"></span>
+    <button id="save" type="button">Salva</button>
+    <button id="word" type="button">Word</button>
+    <button id="pdf" type="button">PDF</button>
+  </header>
+  <div id="layout">
+    <aside><h2>Bozze</h2><nav id="drafts" aria-label="Bozze"></nav><h2>Compilazione</h2><nav id="sections" aria-label="Sezioni dell’atto"></nav></aside>
+    <main id="fields" aria-label="Campi della sezione"></main>
+    <article id="paper" aria-label="Testo dell’atto"></article>
+  </div>
+  <dialog id="gallery"><h1>Nuovo atto</h1><label>Titolo<input id="name" autocomplete="off"></label>
+    <div id="models"></div><button id="cancel" type="button">Annulla</button></dialog>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "name": "opennotaro",
+  "version": "0.12.0",
+  "description": "Redazione guidata di atti notarili",
+  "author": "Yorivel Software",
+  "private": true,
+  "license": "UNLICENSED",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "engine": "node build-engine.mjs",
+    "start": "npm run engine && electron .",
+    "test": "node --test engine.test.mjs",
+    "dist": "npm run engine && electron-builder --publish never"
+  },
+  "dependencies": {
+    "docx": "9.5.1"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "it.opennotaro.desktop",
+    "productName": "OpenNotaro",
+    "copyright": "Yorivel Software",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "files": ["desktop/**/*"],
+    "extraResources": [{ "from": "engine-bin", "to": "engine" }],
+    "win": {"target": "nsis", "icon": "desktop/icon.png", "signAndEditExecutable": false},
+    "linux": {"target": "AppImage", "category": "Office", "icon": "desktop/icon.png"},
+    "nsis": {"oneClick": false, "allowToChangeInstallationDirectory": true}
+  }
+}

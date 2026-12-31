@@ -1,0 +1,44 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 14px system-ui, sans-serif; color: #233143; background: #e9eef1 }
+header { display: flex; align-items: center; gap: 12px; height: 66px; padding: 10px 18px; background: #fff; border-bottom: 1px solid #d5dfe5 }
+header img { width: 36px; height: 36px; object-fit: contain }
+header small { display: block; color: #536376 }
+header strong { font-size: 19px }
+#status { margin-left: auto; font-size: 12px; color: #536376 }
+#layout { display: grid; grid-template-columns: 196px minmax(270px, .87fr) minmax(320px, 1fr); height: calc(100vh - 66px) }
+aside, main, article { overflow: auto; min-width: 0 }
+aside { padding: 16px 10px; border-right: 1px solid #d5dfe5 }
+main { background: white; padding: 20px; border-right: 1px solid #d5dfe5 }
+nav button { width: 100%; text-align: left; margin-bottom: 4px; background: transparent; border-color: transparent; overflow-wrap: anywhere }
+nav button[aria-current] { background: #d7edeb; border-color: #b2d8d5 }
+button { border: 1px solid #bdc9d2; background: white; border-radius: 6px; cursor: pointer; color: inherit; font: inherit; padding: 7px 10px }
+button:hover { background: #f0f7f7 }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #28756f; outline-offset: 2px }
+button:disabled { opacity: .5; cursor: default }
+#new { background: #205657; color: white; border-color: #205657; margin-left: 8px }
+h1 { font-size: 22px; margin: 0 0 14px }
+h2 { font-size: 13px; margin: 9px 0 }
+h3 { font-size: 14px }
+label { display: block; margin: 11px 0; font-weight: 500 }
+input, textarea, select { display: block; width: 100%; border: 1px solid #c6d0d8; background: white; border-radius: 5px; padding: 7px; color: inherit; font: inherit; margin-top: 4px }
+textarea { min-height: 67px; resize: vertical }
+input[type=checkbox] { width: auto; display: inline }
+details { border: 1px solid #dde5e9; background: #f8fafb; padding: 10px; border-radius: 6px; margin: 8px 0 }
+summary { cursor: pointer }
+small { color: #566a7a }
+.notice { color: #854812; background: #fff8e9; padding: 8px 12px }
+#paper { margin: 13px; padding: 28px 34px; background: #fff; border: 1px solid #d4dfe8 }
+#paper h1 { font: bold 19px Georgia, serif; text-align: center; text-transform: uppercase }
+#paper h2 { font: bold 15px Georgia, serif }
+#paper p { white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.65 'Courier New', monospace }
+dialog { width: min(680px, 90vw); border: 1px solid #b5c3cb; border-radius: 10px; padding: 25px; color: inherit }
+dialog::backdrop { background: #15263566 }
+#models { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 15px 0 }
+#models button { min-height: 50px; text-align: left }
+@media print {
+  header, aside, main, dialog { display: none }
+  body, #layout { display: block; background: white; height: auto }
+  #paper { overflow: visible; border: 0; padding: 0; margin: 0 }
+  #paper h2 { break-after: avoid }
+  @page { margin: 19mm 22mm }
+}
