@@ -7,8 +7,15 @@ import { fileURLToPath } from 'node:url';
 const path = join(dirname(fileURLToPath(import.meta.url)), 'engine-bin',
   process.platform === 'win32' ? 'OpenNotaroEngine.exe' : 'OpenNotaroEngine');
 function request(data) {
+  const env = { ...process.env };
+  if (process.platform === 'win32') {
+    for (const key of Object.keys(env)) {
+      if (key.toLowerCase() === 'path') delete env[key];
+    }
+    env.Path = join(env.SystemRoot || 'C:\\Windows', 'System32');
+  }
   return JSON.parse(execFileSync(path, [], {
-    input: JSON.stringify(data) + '\n', encoding: 'utf8', cwd: dirname(path), timeout: 15000
+    input: JSON.stringify(data) + '\n', encoding: 'utf8', cwd: dirname(path), timeout: 15000, env
   }));
 }
 

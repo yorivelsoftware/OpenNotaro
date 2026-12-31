@@ -72,10 +72,8 @@ jobs:
           swift-version: swift-6.2.3-release
           swift-build: 6.2.3-RELEASE
       - name: Compila e verifica il motore
-        run: |
-          swift --version
-          npm run engine
-          npm test
+        run: npm run engine
+      - run: npm test
       - name: Installa le dipendenze
         run: npm ci --no-audit --no-fund
       - name: Crea il pacchetto desktop

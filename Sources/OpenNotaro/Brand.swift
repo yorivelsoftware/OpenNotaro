@@ -11,7 +11,7 @@ enum Brand {
     static let mark = load("OpenNotaroMark", fallback: "book.closed")
     static let wordmark = load("OpenNotaroWordmark", fallback: "book.closed")
 
-    static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.12.0"
+    static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.12.1"
     static let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "11"
 
     private static func load(_ name: String, fallback: String) -> NSImage {

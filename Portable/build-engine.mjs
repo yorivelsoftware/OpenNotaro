@@ -34,20 +34,17 @@ if (process.platform === 'darwin') {
     flags.push('-vfsoverlay', overlay, '-Xcc', '-ivfsoverlay', '-Xcc', overlay);
   }
 }
-execFileSync('swiftc', ['-O', ...flags, ...models.map(name => join(sources, name + '.swift')),
+execFileSync('swiftc', ['-O', '-D', 'OPENNOTARO_PORTABLE', ...flags, ...models.map(name => join(sources, name + '.swift')),
   join(portable, 'Engine/Bridge.swift'), '-o', executable], { stdio: 'inherit' });
 
 if (process.platform === 'win32') {
-  const paths = new Set([...target.paths.runtimeLibraryPaths, dirname(execFileSync('where.exe', ['swiftc.exe'],
-    { encoding: 'utf8' }).trim().split(/\r?\n/)[0])]);
-  let copied = 0;
-  for (const dir of paths) {
-    for (const file of readdirSync(dir, { throwIfNoEntry: false }) ?? []) {
-      if (!file.toLowerCase().endsWith('.dll')) continue;
-      copyFileSync(join(dir, file), join(output, file));
-      copied += 1;
-    }
+  const searchPath = Object.entries(process.env)
+    .filter(([name]) => name.toLowerCase() === 'path').flatMap(([, value]) => value.split(';'));
+  const paths = [...target.paths.runtimeLibraryPaths, ...searchPath];
+  const runtime = paths.find(dir => dir && existsSync(join(dir, 'swiftCore.dll')));
+  if (!runtime) throw new Error('Runtime Swift per Windows non trovato.');
+  for (const file of readdirSync(runtime)) {
+    if (/\.dll$/i.test(file)) copyFileSync(join(runtime, file), join(output, file));
   }
-  if (!copied) throw new Error('Librerie Swift per Windows non trovate.');
 }
 copyFileSync(join(sources, 'Resources/Comuni.tsv'), join(output, 'Comuni.tsv'));

@@ -12,7 +12,7 @@ Per compilare l’edizione desktop servono Node.js 24 e Swift. Da `Portable` ese
 
 ## Avvio
 
-Apri [OpenNotaro.app](dist/OpenNotaro.app) nel Finder. Questa build è per il Mac su cui viene compilata e richiede macOS 14 o successivo. Per ricompilare con Xcode o i Command Line Tools esegui `./scripts/build-app.sh`. Le verifiche di integrazione si eseguono con `./scripts/build-app.sh --check`.
+Apri OpenNotaro.app dal DMG della release. Questa build è per il Mac su cui viene compilata e richiede macOS 14 o successivo. Per ricompilare con Xcode o i Command Line Tools esegui `./scripts/build-app.sh`. Le verifiche di integrazione si eseguono con `./scripts/build-app.sh --check`.
 
 ## Redigere atti e creare modelli
 
@@ -30,7 +30,7 @@ Apri [OpenNotaro.app](dist/OpenNotaro.app) nel Finder. Questa build è per il Ma
 - La barra superiore raggruppa i comandi in **Home**, **Inserisci**, **Layout**, **Revisione** e **Visualizza**. Da **Inserisci** puoi aggiungere un’interruzione di pagina, un simbolo o un campo guidato.
 - Apri **OpenNotaro → Informazioni su OpenNotaro** per vedere il logo, la versione e il credito a Yorivel Software.
 
-- Apri **Raccolta di atti e modelli** e scegli **Compravendita a Caprauna · Facsimile**. È disponibile anche la [copia PDF sul protocollo](output/pdf/Compravendita-Caprauna-Facsimile.pdf).
+- Apri **Raccolta di atti e modelli** e scegli **Compravendita a Caprauna · Facsimile**.
 - Le schede in **Atto**, **Comparenti** e **Immobili** si aprono in finestre separate. Ogni finestra salva sull’atto da cui è stata aperta.
 - In **Atto** compila data, notaio, studio, repertorio e raccolta. La formula collegata scrive la data in lettere.
 - In **Comparenti** crea una scheda per persona, con generalità, nascita, recapito, stato civile, professione e ruolo. Seleziona un comune dall’elenco oppure digita il codice catastale di nascita. Con **Usa codice calcolato** puoi riportare la proposta nella scheda e correggerla secondo il codice attribuito. La scheda distingue il ruolo nell’atto dal titolo di rappresentanza e permette di compilare il soggetto rappresentato, persona fisica oppure società o ente.

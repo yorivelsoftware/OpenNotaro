@@ -59,7 +59,10 @@ struct Municipality: Identifiable {
     var title: String { province.isEmpty ? name : "\(name) (\(province))" }
 
     private static let inventory: [(key: String, municipality: Municipality)] = {
-        #if SWIFT_PACKAGE
+        #if OPENNOTARO_PORTABLE
+        let url: URL? = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
+            .appendingPathComponent("Comuni.tsv")
+        #elseif SWIFT_PACKAGE
         let url = Bundle.module.url(forResource: "Comuni", withExtension: "tsv")
         #else
         let url: URL? = Bundle.main.url(forResource: "Comuni", withExtension: "tsv")

@@ -1,6 +1,6 @@
 {
   "name": "opennotaro",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "description": "Redazione guidata di atti notarili",
   "author": "Yorivel Software",
   "private": true,
@@ -25,7 +25,7 @@
     "copyright": "Yorivel Software",
     "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
     "files": ["desktop/**/*"],
-    "extraResources": [{ "from": "engine-bin", "to": "engine" }],
+    "extraResources": [{ "from": "engine-bin", "to": "engine", "filter": ["**/*", "!*.lib", "!*.exp"] }],
     "win": {"target": "nsis", "icon": "desktop/icon.png", "signAndEditExecutable": false},
     "linux": {"target": "AppImage", "category": "Office", "icon": "desktop/icon.png"},
     "nsis": {"oneClick": false, "allowToChangeInstallationDirectory": true}
